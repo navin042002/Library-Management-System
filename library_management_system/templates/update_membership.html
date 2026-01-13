@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Update Membership{% endblock %}
+
+{% block content %}
+<h1>Update Membership</h1>
+<form method="POST">
+    <div class="form-group">
+        <label for="member_number">Membership Number:</label>
+        <input type="text" id="member_number" name="member_number" value="{{ member.number if member else '' }}" required>
+        <button type="submit" name="action" value="load" style="margin-top: 10px;">Load Member</button>
+    </div>
+    
+    {% if member %}
+    <div class="info-box">
+        <p><strong>Name:</strong> {{ member.name }}</p>
+        <p><strong>Email:</strong> {{ member.email }}</p>
+        <p><strong>Phone:</strong> {{ member.phone }}</p>
+        <p><strong>Start Date:</strong> {{ member.start_date }}</p>
+        <p><strong>Duration:</strong> {{ member.duration }} months</p>
+        <p><strong>Status:</strong> {{ member.status }}</p>
+    </div>
+    
+    <div class="form-group">
+        <label>Extend Membership:</label>
+        <div class="radio-group">
+            <input type="radio" id="ext6" name="extension" value="6" checked>
+            <label for="ext6">6 Months</label>
+            <input type="radio" id="ext12" name="extension" value="12">
+            <label for="ext12">1 Year</label>
+            <input type="radio" id="ext24" name="extension" value="24">
+            <label for="ext24">2 Years</label>
+        </div>
+    </div>
+    
+    <button type="submit" name="action" value="extend">Extend Membership</button>
+    <button type="submit" name="action" value="cancel" class="btn-danger">Cancel Membership</button>
+    {% endif %}
+    
+    <a href="{{ url_for('maintenance') }}" class="btn btn-secondary">Back</a>
+</form>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Add Membership{% endblock %}
+
+{% block content %}
+<h1>Add Membership</h1>
+<form method="POST">
+    <div class="form-group">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+    </div>
+    <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+    </div>
+    <div class="form-group">
+        <label for="phone">Phone:</label>
+        <input type="text" id="phone" name="phone" required>
+    </div>
+    <div class="form-group">
+        <label>Membership Duration:</label>
+        <div class="radio-group">
+            <input type="radio" id="dur6" name="duration" value="6" checked>
+            <label for="dur6">6 Months</label>
+            <input type="radio" id="dur12" name="duration" value="12">
+            <label for="dur12">1 Year</label>
+            <input type="radio" id="dur24" name="duration" value="24">
+            <label for="dur24">2 Years</label>
+        </div>
+    </div>
+    <button type="submit">Add Membership</button>
+    <a href="{{ url_for('maintenance') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

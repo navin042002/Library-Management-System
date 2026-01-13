@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Pay Fine{% endblock %}
+
+{% block content %}
+<h1>Pay Fine</h1>
+
+<div class="info-box">
+    <h3>Book Details</h3>
+    <p><strong>Title:</strong> {{ transaction.title }}</p>
+    <p><strong>Author:</strong> {{ transaction.author }}</p>
+    <p><strong>Serial No:</strong> {{ transaction.serial }}</p>
+    <p><strong>Member:</strong> {{ transaction.member_name }}</p>
+    <p><strong>Issue Date:</strong> {{ transaction.issue_date }}</p>
+    <p><strong>Expected Return Date:</strong> {{ transaction.return_date }}</p>
+    <p><strong>Actual Return Date:</strong> {{ return_data.actual_return_date }}</p>
+    <p><strong>Fine Amount:</strong> Rs. {{ return_data.fine }}</p>
+</div>
+
+<form method="POST">
+    {% if return_data.fine > 0 %}
+    <div class="form-group">
+        <div class="checkbox-group">
+            <input type="checkbox" id="fine_paid" name="fine_paid">
+            <label for="fine_paid">Fine Paid (Rs. {{ return_data.fine }})</label>
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="form-group">
+        <label for="remarks">Remarks:</label>
+        <textarea id="remarks" name="remarks"></textarea>
+    </div>
+    
+    <button type="submit">Complete Return</button>
+    <a href="{{ url_for('return_book') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

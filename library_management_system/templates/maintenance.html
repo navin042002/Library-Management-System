@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Maintenance - Library Management System{% endblock %}
+
+{% block content %}
+<h1>Maintenance</h1>
+<div class="nav-buttons">
+    <a href="{{ url_for('add_book') }}" class="btn">Add Book/Movie</a>
+    <a href="{{ url_for('update_book') }}" class="btn">Update Book/Movie</a>
+    <a href="{{ url_for('add_membership') }}" class="btn">Add Membership</a>
+    <a href="{{ url_for('update_membership') }}" class="btn">Update Membership</a>
+    <a href="{{ url_for('user_management') }}" class="btn">User Management</a>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Update Book/Movie{% endblock %}
+
+{% block content %}
+<h1>Update Book/Movie</h1>
+<form method="POST">
+    <div class="form-group">
+        <label>Type:</label>
+        <div class="radio-group">
+            <input type="radio" id="book" name="type" value="book" {% if book and book.type == 'book' %}checked{% elif not book %}checked{% endif %}>
+            <label for="book">Book</label>
+            <input type="radio" id="movie" name="type" value="movie" {% if book and book.type == 'movie' %}checked{% endif %}>
+            <label for="movie">Movie</label>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="serial">Serial Number:</label>
+        <input type="text" id="serial" name="serial" value="{{ book.serial if book else '' }}" required>
+        <button type="submit" name="action" value="load" style="margin-top: 10px;">Load Book</button>
+    </div>
+    
+    {% if book %}
+    <div class="form-group">
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title" value="{{ book.title }}" required>
+    </div>
+    <div class="form-group">
+        <label for="author">Author/Director:</label>
+        <input type="text" id="author" name="author" value="{{ book.author }}" required>
+    </div>
+    <div class="form-group">
+        <label for="category">Category:</label>
+        <input type="text" id="category" name="category" value="{{ book.category }}" required>
+    </div>
+    <button type="submit" name="action" value="update">Update</button>
+    {% endif %}
+    
+    <a href="{{ url_for('maintenance') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

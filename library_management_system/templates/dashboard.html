@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Library Management System{% endblock %}
+
+{% block content %}
+<h1>Library Management System</h1>
+<p>Welcome, <strong>{{ username }}</strong> ({{ role }})</p>
+
+<h2>Navigation</h2>
+<div class="nav-buttons">
+    {% if role == 'admin' %}
+    <a href="{{ url_for('maintenance') }}" class="btn">Maintenance</a>
+    {% endif %}
+    <a href="{{ url_for('reports') }}" class="btn">Reports</a>
+    <a href="{{ url_for('transactions') }}" class="btn">Transactions</a>
+    <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+</div>
+{% endblock %}

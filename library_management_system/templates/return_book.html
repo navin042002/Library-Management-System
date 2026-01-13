@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Return Book{% endblock %}
+
+{% block content %}
+<h1>Return Book</h1>
+<form method="POST">
+    <div class="form-group">
+        <label for="transaction_id">Select Book to Return:</label>
+        <select id="transaction_id" name="transaction_id" required>
+            <option value="">Select Issued Book</option>
+            {% for trans in issued_books %}
+            <option value="{{ trans.id }}">{{ trans.title }} - {{ trans.member_name }} (Issued: {{ trans.issue_date }})</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="form-group">
+        <label for="actual_return_date">Actual Return Date:</label>
+        <input type="date" id="actual_return_date" name="actual_return_date" value="{{ today }}" required>
+    </div>
+    <button type="submit">Proceed to Payment</button>
+    <a href="{{ url_for('transactions') }}" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% if issued_books %}
+<h2>Currently Issued Books</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Serial No</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Member</th>
+            <th>Issue Date</th>
+            <th>Expected Return</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for trans in issued_books %}
+        <tr>
+            <td>{{ trans.serial }}</td>
+            <td>{{ trans.title }}</td>
+            <td>{{ trans.author }}</td>
+            <td>{{ trans.member_name }}</td>
+            <td>{{ trans.issue_date }}</td>
+            <td>{{ trans.return_date }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<script>
+    document.getElementById('actual_return_date').value = new Date().toISOString().split('T')[0];
+</script>
+{% endblock %}

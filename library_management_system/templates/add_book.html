@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Add Book/Movie{% endblock %}
+
+{% block content %}
+<h1>Add Book/Movie</h1>
+<form method="POST">
+    <div class="form-group">
+        <label>Type:</label>
+        <div class="radio-group">
+            <input type="radio" id="book" name="type" value="book" checked>
+            <label for="book">Book</label>
+            <input type="radio" id="movie" name="type" value="movie">
+            <label for="movie">Movie</label>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="serial">Serial Number:</label>
+        <input type="text" id="serial" name="serial" required>
+    </div>
+    <div class="form-group">
+        <label for="title">Title:</label>
+        <input type="text" id="title" name="title" required>
+    </div>
+    <div class="form-group">
+        <label for="author">Author/Director:</label>
+        <input type="text" id="author" name="author" required>
+    </div>
+    <div class="form-group">
+        <label for="category">Category:</label>
+        <input type="text" id="category" name="category" required>
+    </div>
+    <button type="submit">Add</button>
+    <a href="{{ url_for('maintenance') }}" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

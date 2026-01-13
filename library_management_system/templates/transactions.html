@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block title %}Transactions{% endblock %}
+
+{% block content %}
+<h1>Transactions</h1>
+<div class="nav-buttons">
+    <a href="{{ url_for('book_available') }}" class="btn">Search Available Books</a>
+    <a href="{{ url_for('issue_book') }}" class="btn">Issue Book</a>
+    <a href="{{ url_for('return_book') }}" class="btn">Return Book</a>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+{% endblock %}

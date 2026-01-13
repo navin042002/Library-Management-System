@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Reports{% endblock %}
+
+{% block content %}
+<h1>Reports & Statistics</h1>
+
+<h2>Overview Statistics</h2>
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ stats.total_books }}</h3>
+        <p>Total Books</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.available_books }}</h3>
+        <p>Available Books</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.issued_books }}</h3>
+        <p>Issued Books</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.total_members }}</h3>
+        <p>Total Members</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.active_members }}</h3>
+        <p>Active Members</p>
+    </div>
+    <div class="stat-card">
+        <h3>{{ stats.total_transactions }}</h3>
+        <p>Total Transactions</p>
+    </div>
+</div>
+
+<h2>All Books</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Serial No</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for serial, book in books.items() %}
+        <tr>
+            <td>{{ book.serial }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.category }}</td>
+            <td>{{ book.type }}</td>
+            <td>{{ 'Available' if book.available else 'Issued' }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>All Members</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Member No</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Duration (months)</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for num, member in members.items() %}
+        <tr>
+            <td>{{ member.number }}</td>
+            <td>{{ member.name }}</td>
+            <td>{{ member.email }}</td>
+            <td>{{ member.phone }}</td>
+            <td>{{ member.duration }}</td>
+            <td>{{ member.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Transaction History</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Book</th>
+            <th>Member</th>
+            <th>Issue Date</th>
+            <th>Expected Return</th>
+            <th>Actual Return</th>
+            <th>Status</th>
+            <th>Fine</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for trans in transactions %}
+        <tr>
+            <td>{{ trans.id }}</td>
+            <td>{{ trans.title }}</td>
+            <td>{{ trans.member_name }}</td>
+            <td>{{ trans.issue_date }}</td>
+            <td>{{ trans.return_date }}</td>
+            <td>{{ trans.actual_return_date if trans.actual_return_date else 'Not Returned' }}</td>
+            <td>{{ trans.status }}</td>
+            <td>{{ 'Rs. ' + trans.fine|string if trans.fine else '-' }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+<div class="nav-buttons" style="margin-top: 20px;">
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Back to Dashboard</a>
+</div>
+{% endblock %}
+````
